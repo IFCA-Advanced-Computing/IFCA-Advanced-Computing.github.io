@@ -20,7 +20,7 @@ npm run preview  # serve dist/
 | Projects | One Markdown file each in `src/content/projects/`; `order` sets the position |
 | Team | `src/content/team.json`; sorted by `surname`; photos (395×570) in `src/assets/team/` |
 | Publications | `src/content/publications.bib`; paste the BibTeX entry of a new one anywhere in the file. The build stops if an entry lacks its title, authors or year, or repeats a DOI |
-| Policies | `src/content/legal/` |
+| Policies | In Confluence; the links are in `src/data/site.ts` |
 | Other pages | `src/pages/` |
 | Menu | `src/data/navigation.ts` |
 | Contact details | `src/data/site.ts` |

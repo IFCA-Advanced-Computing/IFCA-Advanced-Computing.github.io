@@ -2,12 +2,6 @@
 import Request from '../layouts/Request.astro';
 import RequestForm from '../components/RequestForm.astro';
 import Field from '../components/Field.astro';
-
-const policies = {
-  usage: '/usage-policy/',
-  terms: '/terms-of-use/',
-  privacy: '/privacy-policy/',
-};
 ---
 
 <Request
@@ -18,7 +12,6 @@ const policies = {
     name="project"
     title="Project request form"
     submitLabel="Request a Project"
-    policies={policies}
   >
     <div class="group row">
       <div>

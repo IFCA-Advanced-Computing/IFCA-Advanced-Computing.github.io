@@ -26,12 +26,4 @@ const team = defineCollection({
     }),
 });
 
-const legal = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/legal' }),
-  schema: z.object({
-    title: z.string(),
-    lang: z.string().default('en'),
-  }),
-});
-
-export const collections = { projects, team, legal };
+export const collections = { projects, team };

@@ -1,12 +1,13 @@
 ---
+import { policies } from '../data/site';
+
 interface Props {
   name: string;
   title: string;
   submitLabel: string;
-  policies: { usage: string; terms: string; privacy: string };
 }
 
-const { name, title, submitLabel, policies } = Astro.props;
+const { name, title, submitLabel } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 const services = 'of the IFCA Advanced Computing and e-Science services';
 ---

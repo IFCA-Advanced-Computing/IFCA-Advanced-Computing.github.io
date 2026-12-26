@@ -1,4 +1,6 @@
 ---
+import { policies } from '../data/site';
+
 const facts = [
   [
     'Personal data Data Processing Responsible',
@@ -34,7 +36,7 @@ const facts = [
     }
     <div class="columns">
       <dt>Rights</dt>
-      <dd>Check our <a href="/privacy-policy/">Privacy Policy</a>.</dd>
+      <dd>Check our <a href={policies.privacy}>Privacy Policy</a>.</dd>
     </div>
   </dl>
 

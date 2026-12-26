@@ -7,3 +7,10 @@ export const site = {
   x: 'https://x.com/IFCA_Computing',
   github: 'https://github.com/IFCA-Advanced-Computing',
 };
+
+/** Kept up to date in Confluence. */
+export const policies = {
+  usage: 'https://confluence.ifca.es/display/IC/Acceptable+Use+Policy',
+  terms: 'https://confluence.ifca.es/display/IC/Terms+of+Use',
+  privacy: 'https://confluence.ifca.es/display/IC/Privacy+Policy',
+};
