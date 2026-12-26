@@ -21,7 +21,7 @@ const team = (await getCollection('team')).sort((a, b) =>
               <div class="placeholder" />
             )}
             <h2 class="green">{name}</h2>
-            {role && <p>{role}</p>}
+            <p>{role}</p>
           </li>
         ))
       }
