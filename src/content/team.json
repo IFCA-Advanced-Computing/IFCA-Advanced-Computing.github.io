@@ -1,139 +1,119 @@
 [
   {
-    "id": "fernando-aguilar",
-    "order": 1,
-    "name": "Fernando Aguilar",
-    "role": "Staff Scientist",
-    "photo": "../assets/team/fernando-aguilar.png"
-  },
-  {
-    "id": "maria-castrillo",
-    "order": 2,
-    "name": "María Castrillo",
-    "role": "Staff Scientist",
-    "photo": "../assets/team/maria-castrillo.jpg"
-  },
-  {
-    "id": "lara-lloret",
-    "order": 3,
-    "name": "Lara Lloret",
-    "role": "Staff Scientist",
-    "photo": "../assets/team/lara-lloret.jpg"
-  },
-  {
-    "id": "alvaro-lopez-garcia",
-    "order": 4,
-    "name": "Álvaro López García",
-    "role": "Staff Scientist",
-    "photo": "../assets/team/alvaro-lopez-garcia.jpg"
-  },
-  {
-    "id": "jesus-marco",
-    "order": 5,
-    "name": "Jesús Marco",
-    "role": "Research Professor",
-    "photo": "../assets/team/jesus-marco.jpg"
-  },
-  {
-    "id": "david-rodriguez",
-    "order": 6,
-    "name": "David Rodriguez",
-    "role": "Research scientist",
-    "photo": "../assets/team/david-rodriguez.jpg"
-  },
-  {
-    "id": "iban-cabrillo",
-    "order": 7,
-    "name": "Ibán Cabrillo",
-    "role": "Technologist",
-    "photo": "../assets/team/iban-cabrillo.jpg"
-  },
-  {
-    "id": "jaime-iglesias",
-    "order": 8,
-    "name": "Jaime Iglesias",
-    "role": "Engineer",
-    "photo": "../assets/team/jaime-cespedes.jpg"
-  },
-  {
-    "id": "daniel-garcia",
-    "order": 9,
-    "name": "Daniel García",
-    "role": "Postdoctoral researcher",
-    "photo": "../assets/team/daniel-garcia.jpg"
-  },
-  {
-    "id": "saul-fernandez",
-    "order": 10,
-    "name": "Saúl Fernandez",
-    "role": "Engineer",
-    "photo": "../assets/team/saul-fernandez.jpg"
-  },
-  {
-    "id": "ignacio-heredia",
-    "order": 11,
-    "name": "Ignacio Heredia",
-    "role": "Researcher"
-  },
-  {
-    "id": "andres-heredia",
-    "order": 12,
-    "name": "Andrés Heredia",
-    "role": "Engineer/Predoctoral researcher",
-    "photo": "../assets/team/andres-heredia.jpg"
-  },
-  {
-    "id": "miguel-angel-nunez-vega",
-    "order": 13,
-    "name": "Miguel Ángel Nuñez Vega",
-    "role": "Engineer",
-    "photo": "../assets/team/miguel-angel-nunez.jpg"
-  },
-  {
     "id": "aida-palacio",
-    "order": 14,
     "name": "Aida Palacio",
     "role": "Engineer",
     "photo": "../assets/team/aida-palacio.jpg"
   },
   {
-    "id": "maria-pena",
-    "order": 15,
-    "name": "María Peña",
-    "role": "Predoctoral researcher",
-    "photo": "../assets/team/maria-pena.jpg"
+    "id": "alvaro-lopez-garcia",
+    "name": "Álvaro López García",
+    "role": "Staff Scientist",
+    "photo": "../assets/team/alvaro-lopez-garcia.jpg"
+  },
+  {
+    "id": "andres-heredia",
+    "name": "Andrés Heredia",
+    "role": "Engineer/Predoctoral researcher",
+    "photo": "../assets/team/andres-heredia.jpg"
+  },
+  {
+    "id": "claudia-vello",
+    "name": "Claudia Vello",
+    "role": "PhD student"
+  },
+  {
+    "id": "daniel-garcia",
+    "name": "Daniel García",
+    "role": "Postdoctoral researcher",
+    "photo": "../assets/team/daniel-garcia.jpg"
+  },
+  {
+    "id": "david-rodriguez",
+    "name": "David Rodriguez",
+    "role": "Research scientist",
+    "photo": "../assets/team/david-rodriguez.jpg"
+  },
+  {
+    "id": "fernando-aguilar",
+    "name": "Fernando Aguilar",
+    "role": "Staff Scientist",
+    "photo": "../assets/team/fernando-aguilar.png"
+  },
+  {
+    "id": "iban-cabrillo",
+    "name": "Ibán Cabrillo",
+    "role": "Technologist",
+    "photo": "../assets/team/iban-cabrillo.jpg"
+  },
+  {
+    "id": "ignacio-heredia",
+    "name": "Ignacio Heredia",
+    "role": "Researcher"
+  },
+  {
+    "id": "jaime-iglesias",
+    "name": "Jaime Iglesias",
+    "role": "Engineer",
+    "photo": "../assets/team/jaime-cespedes.jpg"
+  },
+  {
+    "id": "jesus-marco",
+    "name": "Jesús Marco",
+    "role": "Research Professor",
+    "photo": "../assets/team/jesus-marco.jpg"
   },
   {
     "id": "judith-sainz-pardo",
-    "order": 16,
     "name": "Judith Sáinz-Pardo",
     "role": "Postdoctoral researcher",
     "photo": "../assets/team/judith-sainz-pardo.jpg"
   },
   {
-    "id": "maria-fernanda-san-roman",
-    "order": 17,
-    "name": "María Fernanda San Román",
-    "role": "Researcher"
-  },
-  {
-    "id": "marta-obregon",
-    "order": 18,
-    "name": "Marta Obregón",
-    "role": "Engineer",
-    "photo": "../assets/team/marta-obregon.jpg"
+    "id": "lara-lloret",
+    "name": "Lara Lloret",
+    "role": "Staff Scientist",
+    "photo": "../assets/team/lara-lloret.jpg"
   },
   {
     "id": "marcos-lloret",
-    "order": 19,
     "name": "Marcos Lloret",
     "role": "Project and finance manager",
     "photo": "../assets/team/marcos-lloret.jpg"
   },
   {
-    "id": "claudia-vello",
-    "order": 20,
-    "name": "Claudia Vello",
-    "role": "PhD student"
+    "id": "maria-castrillo",
+    "name": "María Castrillo",
+    "role": "Staff Scientist",
+    "photo": "../assets/team/maria-castrillo.jpg"
+  },
+  {
+    "id": "maria-fernanda-san-roman",
+    "name": "María Fernanda San Román",
+    "role": "Researcher"
+  },
+  {
+    "id": "maria-pena",
+    "name": "María Peña",
+    "role": "Predoctoral researcher",
+    "photo": "../assets/team/maria-pena.jpg"
+  },
+  {
+    "id": "marta-obregon",
+    "name": "Marta Obregón",
+    "role": "Engineer",
+    "photo": "../assets/team/marta-obregon.jpg"
+  },
+  {
+    "id": "miguel-angel-nunez-vega",
+    "name": "Miguel Ángel Nuñez Vega",
+    "role": "Engineer",
+    "photo": "../assets/team/miguel-angel-nunez.jpg"
+  },
+  {
+    "id": "saul-fernandez",
+    "name": "Saúl Fernandez",
+    "role": "Engineer",
+    "photo": "../assets/team/saul-fernandez.jpg"
   }
 ]

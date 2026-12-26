@@ -19,7 +19,6 @@ const team = defineCollection({
   loader: file('./src/content/team.json'),
   schema: ({ image }) =>
     z.object({
-      order: z.number(),
       name: z.string(),
       role: z.string(),
       photo: image().optional(),

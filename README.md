@@ -18,7 +18,7 @@ npm run preview  # serve dist/
 | What | Where |
 | --- | --- |
 | Projects | One Markdown file each in `src/content/projects/`; `order` sets the position |
-| Team | `src/content/team.json`; photos (395×570) in `src/assets/team/` |
+| Team | `src/content/team.json`; sorted by name; photos (395×570) in `src/assets/team/` |
 | Policies | `src/content/legal/` |
 | Other pages | `src/pages/` |
 | Menu | `src/data/navigation.ts` |
