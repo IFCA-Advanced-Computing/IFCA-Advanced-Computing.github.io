@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import csic from '../assets/certs/csic.png';
 import ifca from '../assets/certs/ifca.png';
 import uc from '../assets/certs/uc.png';
+import mariaDeMaeztu from '../assets/certs/maria-de-maeztu.png';
 import iso9001 from '../assets/certs/iso-9001.png';
 import iso27001 from '../assets/certs/iso-27001.png';
 import ens from '../assets/certs/ens.png';
@@ -22,6 +23,7 @@ const institutions = [
 ];
 
 const certifications = [
+  { src: mariaDeMaeztu, alt: 'Excelencia María de Maeztu', height: 40 },
   { src: iso9001, alt: 'ISO 9001:2015' },
   { src: iso27001, alt: 'ISO 27001:2017' },
   { src: ens, alt: 'Esquema Nacional de Seguridad' },
@@ -57,7 +59,7 @@ const certifications = [
       IFCA is a joint center of Spanish National Research Council (CSIC) and the University of
       Cantabria (UC)
     </p>
-    <div class="logos institutions">
+    <div class="logos">
       {
         institutions.map(({ src, alt, href }) => (
           <a href={href}>
@@ -67,7 +69,11 @@ const certifications = [
       }
     </div>
     <div class="logos">
-      {certifications.map(({ src, alt }) => <Image src={src} alt={alt} />)}
+      {
+        certifications.map(({ src, alt, height }) => (
+          <Image src={src} alt={alt} height={height} densities={height ? [1, 2] : undefined} />
+        ))
+      }
     </div>
   </div>
 </footer>
@@ -102,31 +108,42 @@ const certifications = [
   .logos {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: var(--gap);
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logos:last-child {
+    flex-wrap: wrap;
   }
 
   .logos img {
     display: block;
   }
 
-  .institutions {
-    justify-content: space-between;
-  }
-
   @media (min-width: 782px) {
     .columns {
       align-items: center;
     }
-    .legal > :nth-child(-n + 2) {
-      flex-basis: 35%;
+    .legal {
+      flex-wrap: wrap;
     }
-    .legal > :last-child {
-      flex-basis: 30%;
+    .legal > p {
+      flex-basis: 100%;
     }
-    .institutions {
-      justify-content: flex-end;
-      gap: clamp(20px, 3.75vw, 54px);
+    .legal > .logos {
+      flex: 0 0 auto;
+      gap: var(--gap);
+    }
+  }
+
+  /* From here on, the text and all the logos fit in one row. */
+  @media (min-width: 1300px) {
+    .legal {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    .legal > p {
+      flex: 0 1 35%;
     }
   }
 </style>
