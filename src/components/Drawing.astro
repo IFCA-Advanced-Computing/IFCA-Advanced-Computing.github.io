@@ -1,0 +1,191 @@
+---
+/** Line drawings with a single movement each. Without motion they show their final shape. */
+interface Props {
+  name: 'artificial-intelligence' | 'cloud-computing' | 'data-preservation' | 'data-science' | 'hpc' | 'open-science';
+}
+
+const { name } = Astro.props;
+
+/** Heights before the data is sorted out, as a part of the final ones. */
+const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
+---
+
+<svg viewBox="-100 -100 200 200" class={name} aria-hidden="true">
+  {
+    name === 'artificial-intelligence' &&
+      [1, 0.8, 0.6, 0.4, 0.2].map((size, i) => (
+        <g transform={`scale(${size})`}>
+          <path d="M0-64Q9-9 64 0Q9 9 0 64Q-9 9-64 0Q-9-9 0-64Z" style={`--delay: ${i * 0.18}s`} />
+        </g>
+      ))
+  }
+  {
+    name === 'cloud-computing' &&
+      [1, 0.8, 0.6, 0.4, 0.2].map((size) => (
+        <path
+          d="M-40 46A22 22 0 0 1-38 2A36 36 0 1 1 30-6A26.5 26.5 0 0 1 36 46Z"
+          style={`--size: ${size}`}
+        />
+      ))
+  }
+  {
+    name === 'data-preservation' &&
+      [-2, -1, 0, 1, 2].map((level) => (
+        <ellipse cy={level * 21} rx="56" ry="17" style={`--closed: ${level * -21}px`} />
+      ))
+  }
+  {
+    name === 'data-science' &&
+      noise.map((start, i) => {
+        const height = 6 + 94 * Math.exp(-(((i - 6) / 3) ** 2));
+        return (
+          <path
+            d={`M${(i - 6) * 10} 50V${(50 - height).toFixed(1)}`}
+            style={`--start: ${start}; --delay: ${i * 0.05}s`}
+          />
+        );
+      })
+  }
+  {
+    name === 'hpc' &&
+      Array.from({ length: 16 }, (_, i) => [i % 4, Math.floor(i / 4)]).map(([column, row]) => (
+        <rect
+          x={column * 30 - 56}
+          y={row * 30 - 56}
+          width="22"
+          height="22"
+          style={`--delay: ${(column + row) * 0.2}s`}
+        />
+      ))
+  }
+  {
+    name === 'open-science' &&
+      [15, 30, 45, 60].map((r, i) => (
+        <circle r={r} pathLength="100" style={`--start: ${[200, -150, 110, -70][i]}deg`} />
+      ))
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.5px;
+  }
+
+  svg :is(path, rect, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  svg :is(path, rect, ellipse, circle) {
+    animation: 4s ease-in-out var(--delay, 0s) infinite alternate backwards;
+  }
+
+  .artificial-intelligence path {
+    animation-name: turn;
+    animation-direction: normal;
+  }
+
+  .cloud-computing path {
+    transform: scale(var(--size));
+    transform-origin: 0 46px;
+    animation-name: unfold;
+  }
+
+  .data-preservation ellipse {
+    animation-name: unstack;
+  }
+
+  .data-science path {
+    transform-origin: 0 50px;
+    animation-name: settle;
+  }
+
+  .hpc rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: work;
+    animation-duration: 1.6s;
+  }
+
+  .open-science circle {
+    /* Lines that keep their width when scaled would ignore pathLength. */
+    stroke-width: 0.8px;
+    stroke-dasharray: 84 16;
+    /* The gap of every ring points to the top right. */
+    rotate: -16.2deg;
+    animation-name: align;
+  }
+
+  @keyframes turn {
+    0%,
+    15% {
+      transform: none;
+    }
+    85%,
+    100% {
+      transform: rotate(90deg);
+    }
+  }
+
+  @keyframes unfold {
+    0%,
+    10% {
+      transform: none;
+    }
+    65%,
+    100% {
+      transform: scale(var(--size));
+    }
+  }
+
+  @keyframes unstack {
+    0%,
+    10% {
+      transform: translateY(var(--closed));
+    }
+    65%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes settle {
+    0%,
+    10% {
+      transform: scaleY(var(--start));
+    }
+    60%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes work {
+    from {
+      transform: none;
+    }
+    to {
+      transform: scale(0.3);
+    }
+  }
+
+  @keyframes align {
+    0%,
+    10% {
+      transform: rotate(var(--start));
+    }
+    70%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg :is(path, rect, ellipse, circle) {
+      animation: none;
+    }
+  }
+</style>

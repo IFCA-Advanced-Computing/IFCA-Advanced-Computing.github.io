@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Scene from '../components/Scene.astro';
+import Drawing from '../components/Drawing.astro';
 import iso9001 from '../assets/certs/iso-9001-green.png';
 import iso27001 from '../assets/certs/iso-27001-green.png';
 
@@ -54,7 +54,7 @@ const sections = [
       sections.map(({ animation, title, text }) => (
         <section class="content feature columns green">
           <div class="picture" data-reveal>
-            <Scene name={animation} />
+            <Drawing name={animation} />
           </div>
           <div class="text stack" data-reveal style="--reveal-delay: 0.1s">
             <h3 class="strong">{title}</h3>
