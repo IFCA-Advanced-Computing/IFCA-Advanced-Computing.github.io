@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  {
+    name: 'AI/machine learning',
+    text: 'It has 24 computing nodes and offers a total of 1,640 CPU cores, 2,600 Gb of central memory and 40 NVIDIA GV100GLGP card 32Gb (with Infiniband EDR 100Gbps), 11 NVIDIA 1080Ti card and 1 NVIDIA TitanX card.',
+  },
+  {
+    name: 'Cloud',
+    text: 'It has 158 computing nodes and offers a total of 4,734 CPU cores with 8,256 Gb of RAM in different brands machines.',
+  },
+  {
+    name: 'HPC (Altamira node)',
+    text: 'It has 158 computing nodes and offers a total of 5,056 CPU cores with 10,112 Gb of central memory, interconnected into a single Infiniband FDR10 network (40Gbps)',
+  },
+  {
+    name: 'Storage',
+    text: 'In addition, the system offers 1,6 Pb storage space through IBM’s General Parallel File System (GPFS), 400Tb storage space through Ceph File System (CEPH) and the infrastructure is complete with an IBM TS3500 library of maximum storage capacity of about 6 Pb.',
+  },
+];
+---
+
+<Base title="Services">
+  <div class="wrap">
+    <h1>
+      The IFCA Computing infrastructure consists of a total of four general services nodes, based on
+      Intel x86 architecture, interconnected into a 10Gb network offering multiple options and
+      processing architectures.
+    </h1>
+
+    <section class="services content green">
+      {
+        services.map(({ name, text }) => (
+          <div>
+            <h2>{name}</h2>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="card request">
+      <h2 class="green center">Request an Account</h2>
+      <p class="lead center">
+        Request a new user to get access to the IFCA Advanced Computing Services
+      </p>
+      <p class="center">
+        Important: Users must make a request by themselves, as they must accept the specific
+        policies.
+      </p>
+      <p class="action center">
+        <a class="button" href="/new-user-request/">Request an Account</a>
+      </p>
+    </section>
+
+    <section class="card request">
+      <h2 class="green center">Request a Project</h2>
+      <p class="lead center">
+        To apply for a dedicated project in the IFCA Advanced Computing Service you must provide the
+        following information:
+      </p>
+      <ol class="lead">
+        <li>
+          Project information and basic metadata: name of the project, a brief description and the
+          estimated time to finish the project
+        </li>
+        <li>The email and name of the responsible of the project</li>
+        <li>List of participants of the project including their emails and names</li>
+        <li>
+          An estimation of the resources needed in terms of amount of hours of CPU, number of servers
+          and storage.
+        </li>
+      </ol>
+      <p class="action center">
+        <a class="button" href="/project-request/">Request a Project</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  h1 {
+    max-width: 1400px;
+    margin-left: auto;
+    padding-block: 70px;
+    text-align: right;
+  }
+
+  .services {
+    display: grid;
+    gap: 64px 30%;
+    margin-bottom: 180px;
+  }
+
+  .services p,
+  .lead {
+    font-size: var(--text-m);
+    font-weight: 300;
+  }
+
+  .services p {
+    margin-top: 24px;
+  }
+
+  .request {
+    max-width: 1257px;
+    margin: 0 auto 100px;
+    padding: 40px 17px;
+  }
+
+  .request > * {
+    max-width: 926px;
+    margin: 24px auto 0;
+  }
+
+  .request h2 {
+    margin-top: 0;
+    font-size: var(--text-2xl);
+  }
+
+  ol {
+    padding: 0;
+    list-style-position: inside;
+  }
+
+  li + li {
+    margin-top: 24px;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      padding-block: 274px;
+    }
+
+    .services {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 164px;
+      margin-bottom: 375px;
+    }
+
+    .services p {
+      margin-top: 78px;
+    }
+
+    .request {
+      margin-bottom: 220px;
+      padding-block: 94px;
+    }
+
+    .request:last-child {
+      margin-bottom: 144px;
+    }
+
+    .request h2 + p {
+      margin-top: 98px;
+    }
+
+    .request .action {
+      margin-top: 98px;
+    }
+  }
+</style>
