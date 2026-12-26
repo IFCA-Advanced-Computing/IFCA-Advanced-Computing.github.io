@@ -29,7 +29,6 @@ npm run preview  # serve dist/
 
 Copy `.env.example` to `.env`, or set these as repository variables for the deployment:
 
-- `PUBLIC_CONTACT_EMAIL`: address behind the mail icon in the footer. Without it, the icon is hidden.
 - `PUBLIC_FORM_ENDPOINT`: URL that receives the two request forms as a `multipart/form-data`
   POST. Without it, the forms are disabled and say so. The endpoint must allow cross-origin
   requests from the site, and has to discard submissions where the `website` field is filled in

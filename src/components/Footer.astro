@@ -13,7 +13,7 @@ import { site } from '../data/site';
 const social = [
   { label: 'X', href: site.x, icon: icons.x },
   { label: 'GitHub', href: site.github, icon: icons.github },
-  ...(site.email ? [{ label: 'Mail', href: `mailto:${site.email}`, icon: icons.mail }] : []),
+  { label: 'Mail', href: `mailto:${site.email}`, icon: icons.mail },
 ];
 
 const institutions = [

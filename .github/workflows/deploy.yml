@@ -24,7 +24,6 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v5
         with:
