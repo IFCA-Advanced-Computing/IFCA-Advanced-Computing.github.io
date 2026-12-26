@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Lottie from '../components/Lottie.astro';
+import siesta from '../assets/home/eosc-siesta.png';
+import greendigit from '../assets/home/greendigit.png';
+import eucaim from '../assets/home/eucaim.png';
+import ai4eosc from '../assets/home/ai4eosc.png';
+
+const areas = [
+  { label: 'Cloud Computing', animation: 'cloud-computing' },
+  { label: 'Data Preservation', animation: 'data-preservation' },
+  { label: 'Data Science', animation: 'data-science' },
+  { label: 'Grid Computing', animation: 'grid-computing' },
+  { label: 'HPC Altamira Node', animation: 'hpc' },
+] as const;
+
+// `id` is the entry in src/content/projects.
+const projects = [
+  { id: 'eosc-siesta', name: 'EOSC SIESTA', logo: siesta, width: 95 },
+  { id: 'greendigit', name: 'GreenDIGIT', logo: greendigit, width: 122 },
+  { id: 'eucaim', name: 'EUCAIM', logo: eucaim, width: 136 },
+  { id: 'ai4eosc', name: 'AI4EOSC', logo: ai4eosc, width: 139 },
+];
+---
+
+<Base>
+  <div class="wrap">
+    <section class="intro stack">
+      <h1 data-reveal>Advanced computing <br />and e-Science Group</h1>
+      <h2 class="statement green" data-reveal>
+        Welcome to the Advanced Computing and e-Science group of the Physics Institute of Cantabria
+        (IFCA), a joint centre with the combined effort of the Spanish National Research Council
+        (CSIC) and the University of Cantabria (UC) in Santander, Spain.
+      </h2>
+    </section>
+
+    <section class="areas">
+      <h2 class="green" data-reveal>Our research efforts are focused on</h2>
+      {
+        areas.map(({ label, animation }, index) => (
+          <div class="area" data-reveal style={`--reveal-delay: ${(index % 3) * 0.1}s`}>
+            <div class="frame">
+              <Lottie name={animation} />
+            </div>
+            <h3>{label}</h3>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="history">
+      <h2 class="statement green" data-reveal>
+        Our group was created in 2010 as a response to the growing scientific needs of powerful
+        computing capacities and techniques. Since then, it has steadily expanded both its physical
+        and human resources.
+      </h2>
+    </section>
+
+    <section class="projects">
+      <h2 class="green center" data-reveal>Ongoing and recent projects</h2>
+      <ul data-reveal>
+        {
+          projects.map(({ id, name, logo, width }) => (
+            <li>
+              <a href={`/projects/#${id}`}>
+                <Image src={logo} alt={name} width={width} densities={[1, 2]} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .statement {
+    font-size: var(--text-2xl);
+  }
+
+  .intro {
+    padding-top: 24px;
+  }
+
+  .intro,
+  .history {
+    padding-bottom: 150px;
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--gap);
+    padding-bottom: 200px;
+  }
+
+  .frame {
+    border: 2px solid var(--green);
+    border-radius: 20px;
+  }
+
+  .area h3 {
+    position: relative;
+    width: 70%;
+    margin: -30px auto 0;
+    padding: 0.67rem 1rem;
+    background: var(--green);
+    color: var(--blue);
+    font-size: var(--text-m);
+    text-align: center;
+  }
+
+  .projects {
+    padding-bottom: 150px;
+  }
+
+  .projects h2 {
+    margin-bottom: 100px;
+    font-size: var(--text-2xl);
+  }
+
+  .projects ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 54px 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .projects a {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 768px) {
+    .statement {
+      max-width: 91%;
+    }
+
+    .intro {
+      padding-top: 224px;
+      padding-bottom: 374px;
+    }
+
+    .history {
+      padding-bottom: 398px;
+    }
+
+    .areas {
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 424px;
+    }
+
+    .areas h2 {
+      grid-column: 1 / 3;
+      align-self: center;
+      max-width: 600px;
+    }
+
+    /* The second row starts one column in. */
+    .area:nth-child(4) {
+      grid-column-start: 2;
+    }
+
+    .projects {
+      padding-bottom: 324px;
+    }
+
+    .projects ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
