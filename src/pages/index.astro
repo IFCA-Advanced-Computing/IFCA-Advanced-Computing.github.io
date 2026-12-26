@@ -35,16 +35,21 @@ const projects = [
 <Base>
   <div class="wrap">
     <section class="intro stack">
-      <h1 data-reveal>Advanced computing <br />and e-Science Group</h1>
-      <h2 class="statement green" data-reveal>
-        Welcome to the Advanced Computing and e-Science group of the Physics Institute of Cantabria
-        (IFCA), a joint centre with the combined effort of the Spanish National Research Council
-        (CSIC) and the University of Cantabria (UC) in Santander, Spain.
-      </h2>
+      <p class="name" data-reveal>Advanced Computing and e-Science Group</p>
+      <h1 class="green" data-reveal>We build AI for science, and the computing behind it.</h1>
+      <p class="lead" data-reveal>
+        From training models to running them on our own cloud and supercomputer, we give researchers
+        across Europe AI they can put to work. Find us at the Physics Institute of Cantabria (IFCA,
+        CSIC–UC) in Santander, Spain.
+      </p>
+      <p class="actions" data-reveal>
+        <a class="button" href="/services/">Use our services</a>
+        <a class="button" href="/projects/">Explore our projects</a>
+      </p>
     </section>
 
     <section class="areas">
-      <h2 class="green" data-reveal>Our research efforts are focused on</h2>
+      <h2 class="green" data-reveal>What we work on</h2>
       {
         areas.map(({ label, animation }, index) => (
           <div class="area" data-reveal style={`--reveal-delay: ${(index % 3) * 0.1}s`}>
@@ -59,9 +64,9 @@ const projects = [
 
     <section class="history">
       <h2 class="statement green" data-reveal>
-        Our group was created in 2010 as a response to the growing scientific needs of powerful
-        computing capacities and techniques. Since then, it has steadily expanded both its physical
-        and human resources.
+        Since 2010, we have put computing power in the hands of scientists. We have led European
+        projects such as AI4EOSC and EOSC SIESTA, bringing AI and the secure analysis of sensitive
+        data to the European Open Science Cloud.
       </h2>
     </section>
 
@@ -90,6 +95,29 @@ const projects = [
 
   .intro {
     padding-top: 24px;
+  }
+
+  .name,
+  .lead {
+    font-size: var(--text-l);
+    font-weight: 300;
+  }
+
+  .intro h1 {
+    text-wrap: balance;
+    font-size: clamp(44px, 6.4vw, 110px);
+    line-height: 1;
+  }
+
+  .lead {
+    max-width: 50ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+    padding-top: 16px;
   }
 
   .intro,
