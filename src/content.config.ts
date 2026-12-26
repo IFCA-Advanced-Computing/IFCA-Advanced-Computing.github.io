@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -15,4 +15,15 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+const team = defineCollection({
+  loader: file('./src/content/team.json'),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number(),
+      name: z.string(),
+      role: z.string(),
+      photo: image().optional(),
+    }),
+});
+
+export const collections = { projects, team };

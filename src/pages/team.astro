@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Team">
+  <div class="wrap">
+    <h1 class="visually-hidden">Team</h1>
+    <ul>
+      {
+        team.map(({ data: { name, role, photo } }) => (
+          <li>
+            {photo ? (
+              <Image src={photo} alt="" width={395} height={570} />
+            ) : (
+              <div class="placeholder" />
+            )}
+            <h2 class="green">{name}</h2>
+            <p>{role}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  ul {
+    display: grid;
+    gap: 60px 50px;
+    padding: 100px 0;
+    list-style: none;
+  }
+
+  img,
+  .placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 395 / 570;
+  }
+
+  .placeholder {
+    border: 1px solid var(--green);
+    opacity: 0.4;
+  }
+
+  h2 {
+    margin-top: 24px;
+    font-size: var(--text-l);
+  }
+
+  p {
+    margin-top: 5px;
+  }
+
+  @media (min-width: 500px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 782px) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+      row-gap: 148px;
+      padding-block: 324px 248px;
+    }
+  }
+</style>
