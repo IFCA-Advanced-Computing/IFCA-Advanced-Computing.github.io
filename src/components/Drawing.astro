@@ -6,18 +6,42 @@ interface Props {
 
 const { name } = Astro.props;
 
+/** Neurons in each layer of the network. */
+const layers = [
+  [-57, [-40, 0, 40]],
+  [0, [-60, -20, 20, 60]],
+  [57, [-20, 20]],
+].map(([x, ys]) => (ys as number[]).map((y) => ({ x: x as number, y })));
+const connections = [0, 1].flatMap((layer) =>
+  layers[layer].flatMap((from) => layers[layer + 1].map((to) => ({ layer, from, to }))),
+);
 /** Heights before the data is sorted out, as a part of the final ones. */
 const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
 ---
 
 <svg viewBox="-100 -100 200 200" class={name} aria-hidden="true">
   {
-    name === 'artificial-intelligence' &&
-      [1, 0.8, 0.6, 0.4, 0.2].map((size, i) => (
-        <g transform={`scale(${size})`}>
-          <path d="M0-64Q9-9 64 0Q9 9 0 64Q-9 9-64 0Q-9-9 0-64Z" style={`--delay: ${i * 0.18}s`} />
-        </g>
-      ))
+    name === 'artificial-intelligence' && (
+      <>
+        {connections.map(({ from, to }) => (
+          <path d={`M${from.x} ${from.y}L${to.x} ${to.y}`} />
+        ))}
+        {connections.map(({ layer, from, to }) => (
+          <circle
+            class="signal"
+            cx={from.x}
+            cy={from.y}
+            r="2.3"
+            style={`--x: ${to.x - from.x}px; --y: ${to.y - from.y}px; --delay: ${(0.53 + layer * 1.33).toFixed(2)}s`}
+          />
+        ))}
+        {layers.flatMap((layer, i) =>
+          layer.map(({ x, y }) => (
+            <circle class="neuron" cx={x} cy={y} r="5.7" style={`--delay: ${(0.27 + i * 1.33).toFixed(2)}s`} />
+          )),
+        )}
+      </>
+    )
   }
   {
     name === 'cloud-computing' &&
@@ -84,8 +108,26 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
   }
 
   .artificial-intelligence path {
-    animation-name: turn;
+    opacity: 0.45;
+    animation: none;
+  }
+
+  .artificial-intelligence circle {
+    fill: var(--green);
+    stroke: none;
     animation-direction: normal;
+  }
+
+  .artificial-intelligence .neuron {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: beat;
+  }
+
+  .artificial-intelligence .signal {
+    opacity: 0;
+    animation-name: travel;
+    animation-timing-function: linear;
   }
 
   .cloud-computing path {
@@ -119,14 +161,30 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
     animation-name: align;
   }
 
-  @keyframes turn {
+  @keyframes beat {
     0%,
-    15% {
+    20%,
+    100% {
       transform: none;
     }
-    85%,
+    7% {
+      transform: scale(1.45);
+    }
+  }
+
+  @keyframes travel {
+    0% {
+      opacity: 0;
+      transform: none;
+    }
+    4%,
+    23% {
+      opacity: 1;
+    }
+    27%,
     100% {
-      transform: rotate(90deg);
+      opacity: 0;
+      transform: translate(var(--x), var(--y));
     }
   }
 
