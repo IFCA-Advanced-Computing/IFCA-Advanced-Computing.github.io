@@ -14,12 +14,14 @@ const team = (await getCollection('team')).sort(
     <h1 class="visually-hidden">Team</h1>
     <ul>
       {
-        team.map(({ data: { name, role, photo } }) => (
+        team.map(({ data: { name, surname, role, photo } }) => (
           <li>
             {photo ? (
               <Image src={photo} alt="" width={395} height={570} />
             ) : (
-              <div class="placeholder" />
+              <div class="initials" aria-hidden="true">
+                <span>{name[0] + surname[0]}</span>
+              </div>
             )}
             <h2 class="green">{name}</h2>
             <p>{role}</p>
@@ -39,15 +41,25 @@ const team = (await getCollection('team')).sort(
   }
 
   img,
-  .placeholder {
+  .initials {
     display: block;
     width: 100%;
     aspect-ratio: 395 / 570;
   }
 
-  .placeholder {
-    border: 1px solid var(--green);
-    opacity: 0.4;
+  /* Same backdrop as the photos, for those who do not have one yet. */
+  .initials {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(200deg, #0a45ff, #0019b8 75%);
+    color: var(--green);
+    container-type: inline-size;
+  }
+
+  .initials span {
+    font-size: 42cqi;
+    font-weight: 200;
+    line-height: 1;
   }
 
   h2 {

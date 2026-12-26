@@ -10,7 +10,8 @@
     "id": "alvaro-barredo",
     "name": "Alvaro Barredo",
     "surname": "Barredo",
-    "role": "Technician"
+    "role": "Technician",
+    "photo": "../assets/team/alvaro-barredo.jpg"
   },
   {
     "id": "iban-cabrillo",
@@ -149,15 +150,23 @@
     "role": "Researcher"
   },
   {
+    "id": "diana-tordesillas",
+    "name": "Diana Tordesillas",
+    "surname": "Tordesillas",
+    "role": "Postdoctoral researcher"
+  },
+  {
     "id": "claudia-vello",
     "name": "Claudia Vello",
     "surname": "Vello",
-    "role": "Predoctoral researcher"
+    "role": "Predoctoral researcher",
+    "photo": "../assets/team/claudia-vello.jpg"
   },
   {
     "id": "ines-victoria",
     "name": "Inés Victoria",
     "surname": "Victoria",
-    "role": "Predoctoral researcher"
+    "role": "Predoctoral researcher",
+    "photo": "../assets/team/ines-victoria.jpg"
   }
 ]
