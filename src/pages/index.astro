@@ -1,15 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Lottie from '../components/Lottie.astro';
-import fluid from '../assets/home/fluid-ai4eosc.png';
-import arena from '../assets/home/eosc-arena.png';
-import genai4earth from '../assets/home/genai4earth.png';
-import connect from '../assets/home/eosc-connect.png';
-import siesta from '../assets/home/eosc-siesta.png';
-import greendigit from '../assets/home/greendigit.png';
-import eucaim from '../assets/home/eucaim.png';
-import ai4eosc from '../assets/home/ai4eosc.png';
 
 const areas = [
   { label: 'Artificial Intelligence', animation: 'artificial-intelligence' },
@@ -18,18 +9,6 @@ const areas = [
   { label: 'Data Science', animation: 'data-science' },
   { label: 'HPC Altamira Node', animation: 'hpc' },
 ] as const;
-
-// `id` is the entry in src/content/projects.
-const projects = [
-  { id: 'fluid-ai4eosc', name: 'FLUID-AI4EOSC', logo: fluid, width: 140 },
-  { id: 'eosc-arena', name: 'EOSC-ARENA', logo: arena, width: 140 },
-  { id: 'genai4earth', name: 'GenAI4Earth', logo: genai4earth, width: 140 },
-  { id: 'eosc-connect', name: 'EOSC-CONNECT', logo: connect, width: 140 },
-  { id: 'eosc-siesta', name: 'EOSC SIESTA', logo: siesta, width: 95 },
-  { id: 'greendigit', name: 'GreenDIGIT', logo: greendigit, width: 122 },
-  { id: 'eucaim', name: 'EUCAIM', logo: eucaim, width: 136 },
-  { id: 'ai4eosc', name: 'AI4EOSC', logo: ai4eosc, width: 139 },
-];
 ---
 
 <Base>
@@ -62,28 +41,13 @@ const projects = [
       }
     </section>
 
-    <section class="history">
+    <section class="history stack">
       <h2 class="statement green" data-reveal>
         Since 2010, we have put computing power in the hands of scientists. We have led European
         projects such as AI4EOSC and EOSC SIESTA, bringing AI and the secure analysis of sensitive
         data to the European Open Science Cloud.
       </h2>
-    </section>
-
-    <section class="projects">
-      <h2 class="green center" data-reveal>Ongoing and recent projects</h2>
-      <ul data-reveal>
-        {
-          projects.map(({ id, name, logo, width }) => (
-            <li>
-              <a href={`/projects/#${id}`}>
-                <Image src={logo} alt={name} width={width} densities={[1, 2]} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="center all"><a class="button" href="/projects/">See all projects</a></p>
+      <p data-reveal><a class="button" href="/projects/">See all our projects</a></p>
     </section>
   </div>
 </Base>
@@ -147,33 +111,6 @@ const projects = [
     text-align: center;
   }
 
-  .projects {
-    padding-bottom: 150px;
-  }
-
-  .projects h2 {
-    margin-bottom: 100px;
-    font-size: var(--text-2xl);
-  }
-
-  .projects ul {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 54px 40px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .projects li a {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-  }
-
-  .projects .all {
-    margin-top: 60px;
-  }
-
   @media (min-width: 768px) {
     .statement {
       max-width: 91%;
@@ -202,14 +139,6 @@ const projects = [
     /* The second row starts one column in. */
     .area:nth-child(4) {
       grid-column-start: 2;
-    }
-
-    .projects {
-      padding-bottom: 324px;
-    }
-
-    .projects ul {
-      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

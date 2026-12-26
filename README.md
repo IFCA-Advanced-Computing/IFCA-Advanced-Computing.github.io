@@ -18,7 +18,6 @@ npm run preview  # serve dist/
 | What | Where |
 | --- | --- |
 | Projects | One Markdown file each in `src/content/projects/`; `order` sets the position |
-| Project logos on the home page | `projects` in `src/pages/index.astro` |
 | Team | `src/content/team.json`; photos (395×570) in `src/assets/team/` |
 | Policies | `src/content/legal/` |
 | Other pages | `src/pages/` |
