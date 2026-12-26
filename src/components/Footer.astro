@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import csic from '../assets/certs/csic.png';
+import ifca from '../assets/certs/ifca.png';
+import uc from '../assets/certs/uc.png';
+import iso9001 from '../assets/certs/iso-9001.png';
+import iso27001 from '../assets/certs/iso-27001.png';
+import ens from '../assets/certs/ens.png';
+import { icons } from '../data/icons';
+import { site } from '../data/site';
+
+const social = [
+  { label: 'X', href: site.x, icon: icons.x },
+  { label: 'GitHub', href: site.github, icon: icons.github },
+  ...(site.email ? [{ label: 'Mail', href: `mailto:${site.email}`, icon: icons.mail }] : []),
+];
+
+const institutions = [
+  { src: csic, alt: 'CSIC', href: 'https://www.csic.es' },
+  { src: ifca, alt: 'IFCA', href: 'https://ifca.unican.es/' },
+  { src: uc, alt: 'Universidad de Cantabria', href: 'https://web.unican.es' },
+];
+
+const certifications = [
+  { src: iso9001, alt: 'ISO 9001:2015' },
+  { src: iso27001, alt: 'ISO 27001:2017' },
+  { src: ens, alt: 'Esquema Nacional de Seguridad' },
+];
+---
+
+<footer>
+  <div class="wrap contact columns">
+    <address class="green">
+      Instituto de Física de Cantabria<br />
+      (CSIC – UC) Edificio Juan Jordá<br />
+      Avda. Los Castros s/n, 39005, Santander
+    </address>
+    <div>
+      <ul class="social">
+        {
+          social.map(({ label, href, icon }) => (
+            <li>
+              <a href={href} aria-label={label}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="green">{site.phone}</p>
+    </div>
+  </div>
+  <div class="wrap legal columns">
+    <p>
+      IFCA is a joint center of Spanish National Research Council (CSIC) and the University of
+      Cantabria (UC)
+    </p>
+    <div class="logos institutions">
+      {
+        institutions.map(({ src, alt, href }) => (
+          <a href={href}>
+            <Image src={src} alt={alt} />
+          </a>
+        ))
+      }
+    </div>
+    <div class="logos">
+      {certifications.map(({ src, alt }) => <Image src={src} alt={alt} />)}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact,
+  .legal {
+    padding-block: 30px;
+  }
+
+  .legal {
+    border-top: 2px solid var(--green);
+  }
+
+  address {
+    font-size: var(--text-m);
+    font-style: normal;
+  }
+
+  .social {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social svg {
+    display: block;
+  }
+
+  .logos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gap);
+  }
+
+  .logos img {
+    display: block;
+  }
+
+  .institutions {
+    justify-content: space-between;
+  }
+
+  @media (min-width: 782px) {
+    .columns {
+      align-items: center;
+    }
+    .legal > :nth-child(-n + 2) {
+      flex-basis: 35%;
+    }
+    .legal > :last-child {
+      flex-basis: 30%;
+    }
+    .institutions {
+      justify-content: flex-end;
+      gap: clamp(20px, 3.75vw, 54px);
+    }
+  }
+</style>

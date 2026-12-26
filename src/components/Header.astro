@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { navigation } from '../data/navigation';
+import { site } from '../data/site';
+
+const current = Astro.url.pathname;
+---
+
+<header class="wrap">
+  <a class="logo" href="/" aria-current={current === '/' ? 'page' : undefined}>
+    <Image src={logo} alt={site.name} loading="eager" />
+  </a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu" aria-label="Main">
+    <ul>
+      {
+        navigation.map(({ label, href, external }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={current === href ? 'page' : undefined}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 30px;
+  }
+
+  .logo,
+  .toggle {
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo img {
+    display: block;
+  }
+
+  .toggle {
+    width: 50px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .toggle span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--green);
+    transition: 0.2s ease-in-out;
+  }
+
+  .toggle span:nth-child(2) {
+    top: 20px;
+  }
+  .toggle span:nth-child(3) {
+    top: 40px;
+  }
+
+  .toggle[aria-expanded='true'] span:nth-child(1) {
+    top: 20px;
+    transform: rotate(135deg);
+  }
+  .toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  .toggle[aria-expanded='true'] span:nth-child(3) {
+    top: 20px;
+    transform: rotate(-135deg);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    width: fit-content;
+    padding: 5px 15px;
+    border: 2px solid var(--green);
+    border-radius: 50px;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--green);
+    color: var(--blue);
+  }
+
+  @media (max-width: 991px) {
+    nav {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding: 150px var(--gutter) var(--gutter);
+      overflow-y: auto;
+      visibility: hidden;
+      background: var(--background);
+      transition:
+        left 0.25s ease-in-out,
+        visibility 0.25s;
+    }
+
+    nav.open {
+      left: 0;
+      visibility: visible;
+    }
+
+    li {
+      margin-bottom: 25px;
+    }
+
+    li a {
+      font-size: var(--text-xl);
+    }
+  }
+
+  @media (min-width: 992px) {
+    .toggle {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      gap: 20px;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 992px)').addEventListener('change', () => setOpen(false));
+</script>
