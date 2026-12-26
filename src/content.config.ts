@@ -20,6 +20,7 @@ const team = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      surname: z.string(), // for sorting
       role: z.string(),
       photo: image().optional(),
     }),

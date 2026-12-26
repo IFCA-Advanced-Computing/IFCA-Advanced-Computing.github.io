@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const team = (await getCollection('team')).sort((a, b) =>
-  a.data.name.localeCompare(b.data.name, 'es'),
+const team = (await getCollection('team')).sort(
+  ({ data: a }, { data: b }) =>
+    a.surname.localeCompare(b.surname, 'es') || a.name.localeCompare(b.name, 'es'),
 );
 ---
 
