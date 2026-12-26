@@ -129,5 +129,11 @@
     "name": "Marcos Lloret",
     "role": "Project and finance manager",
     "photo": "../assets/team/marcos-lloret.jpg"
+  },
+  {
+    "id": "claudia-vello",
+    "order": 20,
+    "name": "Claudia Vello",
+    "role": "PhD student"
   }
 ]
