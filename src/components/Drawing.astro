@@ -23,6 +23,23 @@ const puffs = [
   [32, 27],
   [51, 16],
 ];
+const ground = 38;
+/** The outline of all the circles together: arcs that meet where one circle crosses the next. */
+const outline = puffs
+  .map(([x, r], i) => {
+    const next = puffs[i + 1];
+    if (!next) return `A${r} ${r} 0 0 1 ${x} ${ground}Z`;
+    const [dx, dy] = [next[0] - x, r - next[1]];
+    const distance = Math.hypot(dx, dy);
+    const along = (distance ** 2 + r ** 2 - next[1] ** 2) / (2 * distance);
+    const aside = Math.sqrt(r ** 2 - along ** 2);
+    const crossing = [
+      x + (along * dx + aside * dy) / distance,
+      ground - r + (along * dy - aside * dx) / distance,
+    ];
+    return `A${r} ${r} 0 0 1 ${crossing.map((value) => value.toFixed(2)).join(' ')}`;
+  })
+  .join('');
 /** Heights before the data is sorted out, as a part of the final ones. */
 const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
 ---
@@ -52,8 +69,14 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
     )
   }
   {
-    name === 'cloud-computing' &&
-      puffs.map(([x, r]) => <circle cx={x} cy={38 - r} r={r} style={`--closed: ${-x}px`} />)
+    name === 'cloud-computing' && (
+      <>
+        {puffs.map(([x, r]) => (
+          <circle cx={x} cy={ground - r} r={r} style={`--closed: ${-x}px`} />
+        ))}
+        <path d={`M${puffs[0][0]} ${ground}${outline}`} />
+      </>
+    )
   }
   {
     name === 'data-preservation' &&
@@ -135,7 +158,14 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
 
   .cloud-computing circle {
     vector-effect: non-scaling-stroke;
+    opacity: 0;
     animation-name: spread;
+    animation-duration: 5s;
+  }
+
+  .cloud-computing path {
+    animation-name: outline;
+    animation-duration: 5s;
   }
 
   .data-preservation ellipse {
@@ -190,14 +220,34 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
     }
   }
 
+  /* The circles move apart and then dissolve, once the outline is there to replace them. */
   @keyframes spread {
     0%,
-    10% {
+    8% {
+      opacity: 1;
       transform: translateX(var(--closed));
     }
-    65%,
-    100% {
+    52% {
       transform: none;
+    }
+    58% {
+      opacity: 1;
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  @keyframes outline {
+    0%,
+    50% {
+      opacity: 0;
+    }
+    58%,
+    100% {
+      opacity: 1;
     }
   }
 
@@ -245,7 +295,8 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
 
   @media (prefers-reduced-motion: reduce) {
     svg :is(path, rect, ellipse, circle) {
-      animation: none;
+      /* Also over the names and durations that each drawing sets. */
+      animation: none !important;
     }
   }
 </style>
