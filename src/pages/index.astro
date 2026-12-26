@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Lottie from '../components/Lottie.astro';
+import fluid from '../assets/home/fluid-ai4eosc.png';
 import siesta from '../assets/home/eosc-siesta.png';
 import greendigit from '../assets/home/greendigit.png';
 import eucaim from '../assets/home/eucaim.png';
@@ -17,6 +18,7 @@ const areas = [
 
 // `id` is the entry in src/content/projects.
 const projects = [
+  { id: 'fluid-ai4eosc', name: 'FLUID-AI4EOSC', logo: fluid, width: 140 },
   { id: 'eosc-siesta', name: 'EOSC SIESTA', logo: siesta, width: 95 },
   { id: 'greendigit', name: 'GreenDIGIT', logo: greendigit, width: 122 },
   { id: 'eucaim', name: 'EUCAIM', logo: eucaim, width: 136 },
