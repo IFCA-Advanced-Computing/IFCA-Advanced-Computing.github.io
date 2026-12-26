@@ -1,0 +1,52 @@
+---
+interface Props {
+  /** File name in src/lottie, without extension. */
+  name: 'cloud-computing' | 'data-preservation' | 'data-science' | 'grid-computing' | 'hpc' | 'open-science';
+}
+
+const { name } = Astro.props;
+---
+
+<div class="lottie" data-lottie={name} aria-hidden="true"></div>
+
+<style>
+  .lottie {
+    aspect-ratio: 1;
+    width: 100%;
+  }
+</style>
+
+<script>
+  // The player and each animation are only downloaded when one scrolls into view.
+  const animations = import.meta.glob<{ default: object }>('../lottie/*.json');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const load = async (container: HTMLElement) => {
+    const [{ default: lottie }, { default: data }] = await Promise.all([
+      import('lottie-web/build/player/lottie_light'),
+      animations[`../lottie/${container.dataset.lottie}.json`](),
+    ]);
+    const animation = lottie.loadAnimation({
+      container,
+      renderer: 'svg',
+      loop: true,
+      autoplay: !reducedMotion,
+      // lottie-web mutates its input, and the same animation can appear twice.
+      animationData: structuredClone(data),
+    });
+    if (reducedMotion) animation.goToAndStop(animation.totalFrames / 2, true);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        load(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: '200px' },
+  );
+
+  document.querySelectorAll('[data-lottie]').forEach((element) => observer.observe(element));
+</script>

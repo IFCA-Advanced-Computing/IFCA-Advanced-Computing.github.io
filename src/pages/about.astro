@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Lottie from '../components/Lottie.astro';
+import iso9001 from '../assets/certs/iso-9001-green.png';
+import iso27001 from '../assets/certs/iso-27001-green.png';
+
+const sections = [
+  {
+    animation: 'data-science',
+    title:
+      'We offer “enhanced” Science (or e-Science) to researchers from several research institutes across different countries.',
+    text: 'Our services enable scientists to interact through the network, sharing computing resources to support their larger needs for simulation, data storage and transfer, analysis, and collaborative work.',
+  },
+  {
+    animation: 'grid-computing',
+    title:
+      'Our group is specialized in Machine Learning, Deep Learning, Cloud computing, Grid computing and High-Performance Computing (HPC).',
+    text: 'Since our founding in 2010, we have taken part in numerous European science projects. Currently, we are leading the AI4EOSC and EOSC-SIESTA projects, both embedded within the European Open Science Cloud (EOSC).',
+  },
+  {
+    animation: 'open-science',
+    title: 'We are strongly committed to making Science accessible to the general public.',
+    text: 'Our group actively contributes to open science initiatives, such as EOSC. Hence, our publications are free to access and our software development is based in free and open source software.',
+  },
+] as const;
+---
+
+<Base title="About">
+  <div class="wrap">
+    <header class="content">
+      {/* Animated, so it is served as is instead of going through astro:assets. */}
+      <img src="/ifca-building.webp" alt="The IFCA building in Santander" width="1360" height="765" />
+      <h1 data-reveal>
+        Welcome to the Advanced Computing and e-Science group of the Physics Institute of Cantabria
+        (IFCA)
+      </h1>
+    </header>
+
+    <section class="content summary green">
+      <h2 data-reveal>
+        We are a research group at IFCA focused on distributed computing, data science and
+        artificial intelligence.
+      </h2>
+      <p data-reveal>
+        IFCA is a joint centre with the combined effort of the Spanish National Research Council
+        (CSIC) and the University of Cantabria (UC) in Santander, Spain. Our group was created in
+        2010 as a response to the growing scientific needs of powerful computing capacities and
+        techniques. Since then, it has steadily expanded both its physical and human resources.
+      </p>
+    </section>
+
+    {
+      sections.map(({ animation, title, text }) => (
+        <section class="content feature columns green">
+          <div class="picture" data-reveal>
+            <Lottie name={animation} />
+          </div>
+          <div class="text stack" data-reveal style="--reveal-delay: 0.1s">
+            <h3 class="strong">{title}</h3>
+            <p>{text}</p>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="content certifications columns green">
+      <h3 data-reveal>
+        The computing services are certified to ISO/IEC 9001 (Quality Management System) and ISO/IEC
+        27001 (Information Security Management System).
+      </h3>
+      <div class="logos" data-reveal>
+        <Image src={iso9001} alt="ISO 9001:2015" />
+        <Image src={iso27001} alt="ISO 27001:2017" />
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  header {
+    position: relative;
+    /* Keeps the margin of the image inside, so that the title overlaps it. */
+    display: flow-root;
+    margin-block: 70px 100px;
+  }
+
+  header img {
+    display: block;
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-top: 300px;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  header h1 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: right;
+  }
+
+  .summary h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .summary p,
+  .feature p {
+    font-size: var(--text-l);
+    font-weight: 300;
+  }
+
+  .summary p {
+    margin-top: 60px;
+  }
+
+  .summary,
+  .certifications {
+    margin-bottom: 120px;
+  }
+
+  .feature {
+    align-items: center;
+    margin-bottom: 80px;
+  }
+
+  .picture {
+    width: 100%;
+  }
+
+  .logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+  }
+
+  @media (min-width: 425px) {
+    header img {
+      margin-top: 200px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    header {
+      margin-top: 100px;
+    }
+
+    header img {
+      width: 85%;
+      margin-top: 65px;
+      margin-inline: 0;
+    }
+
+    header h1 {
+      max-width: 48%;
+    }
+
+    .summary h2 {
+      padding-top: 25px;
+    }
+
+    .summary p {
+      margin-top: 143px;
+    }
+
+    .summary {
+      margin-bottom: 274px;
+    }
+
+    .feature {
+      margin-bottom: 224px;
+    }
+
+    .certifications {
+      align-items: center;
+      margin-bottom: 374px;
+    }
+  }
+
+  @media (min-width: 782px) {
+    .picture {
+      flex: 0 1 45.2%;
+    }
+
+    .feature:nth-of-type(odd) {
+      flex-direction: row-reverse;
+    }
+
+    .certifications h3 {
+      flex: 0 1 65%;
+    }
+  }
+</style>
