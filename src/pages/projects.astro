@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(
+  entries.map(async (entry) => ({ ...entry, Content: (await render(entry)).Content })),
+);
+---
+
+<Base title="Projects">
+  <div class="wrap">
+    <h1 data-reveal>
+      The IFCA Advanced Computing and e-Science group leads and participates in a number of research
+      and innovation projects.
+    </h1>
+
+    {
+      projects.map(({ id, data, Content }) => (
+        <article id={id} class="card columns" data-reveal>
+          <div class="side">
+            <Image src={data.logo} alt="" widths={[320, 640]} sizes="320px" style={`--natural-width: ${data.logo.width}px`} />
+            {data.url && <a href={data.url}>{data.url}</a>}
+          </div>
+          <div class="body stack">
+            <h2 class="green">{data.title}</h2>
+            <p class="lead">{data.lead}</p>
+            <Content />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  h1 {
+    max-width: 950px;
+    padding-block: 70px;
+  }
+
+  article {
+    max-width: 1450px;
+    margin: 0 auto 90px;
+    padding: 50px 17px;
+    scroll-margin-top: 30px;
+  }
+
+  .side img {
+    display: block;
+    /* Never larger than the original file. */
+    width: min(100%, 320px, var(--natural-width));
+  }
+
+  .side a {
+    display: block;
+    margin-top: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    margin-bottom: 40px;
+  }
+
+  .lead {
+    font-size: var(--text-m);
+    font-weight: 300;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      padding-top: 274px;
+    }
+  }
+
+  @media (min-width: 782px) {
+    .side {
+      flex: 0 1 25%;
+    }
+    .body {
+      flex: 0 1 75%;
+    }
+  }
+</style>
