@@ -15,6 +15,14 @@ const layers = [
 const connections = [0, 1].flatMap((layer) =>
   layers[layer].flatMap((from) => layers[layer + 1].map((to) => ({ layer, from, to }))),
 );
+/** Circles that form the cloud, all resting on the same line: position and radius. */
+const puffs = [
+  [-49, 18],
+  [-25, 29],
+  [4, 40],
+  [32, 27],
+  [51, 16],
+];
 /** Heights before the data is sorted out, as a part of the final ones. */
 const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
 ---
@@ -45,12 +53,7 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
   }
   {
     name === 'cloud-computing' &&
-      [1, 0.8, 0.6, 0.4, 0.2].map((size) => (
-        <path
-          d="M-40 46A22 22 0 0 1-38 2A36 36 0 1 1 30-6A26.5 26.5 0 0 1 36 46Z"
-          style={`--size: ${size}`}
-        />
-      ))
+      puffs.map(([x, r]) => <circle cx={x} cy={38 - r} r={r} style={`--closed: ${-x}px`} />)
   }
   {
     name === 'data-preservation' &&
@@ -130,10 +133,9 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
     animation-timing-function: linear;
   }
 
-  .cloud-computing path {
-    transform: scale(var(--size));
-    transform-origin: 0 46px;
-    animation-name: unfold;
+  .cloud-computing circle {
+    vector-effect: non-scaling-stroke;
+    animation-name: spread;
   }
 
   .data-preservation ellipse {
@@ -188,14 +190,14 @@ const noise = [4, 0.6, 2.4, 0.5, 1.1, 0.35, 0.8, 0.3, 1.2, 0.45, 2.6, 0.7, 5];
     }
   }
 
-  @keyframes unfold {
+  @keyframes spread {
     0%,
     10% {
-      transform: none;
+      transform: translateX(var(--closed));
     }
     65%,
     100% {
-      transform: scale(var(--size));
+      transform: none;
     }
   }
 
