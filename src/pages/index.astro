@@ -78,6 +78,7 @@ const projects = [
           ))
         }
       </ul>
+      <p class="center all"><a class="button" href="/projects/">See all projects</a></p>
     </section>
   </div>
 </Base>
@@ -135,10 +136,14 @@ const projects = [
     list-style: none;
   }
 
-  .projects a {
+  .projects li a {
     display: grid;
     place-items: center;
     aspect-ratio: 4 / 3;
+  }
+
+  .projects .all {
+    margin-top: 60px;
   }
 
   @media (min-width: 768px) {

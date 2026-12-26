@@ -2,6 +2,7 @@
 title: "Connecting National Nodes to the EOSC federation (EOSC-CONNECT)"
 order: 4
 logo: ../../assets/logos/eosc-connect.png
+url: https://cordis.europa.eu/project/id/101288616
 lead: "The EOSC-CONNECT project aims to expand, consolidate, and advance the EOSC Federation by focusing on nodes with a shared geographical scope – referred to as National Nodes."
 ---
 

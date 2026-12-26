@@ -2,6 +2,7 @@
 title: "Generative Artificial Intelligence for Earth System (GenAI4Earth)"
 order: 3
 logo: ../../assets/logos/genai4earth.png
+url: https://cordis.europa.eu/project/id/101293266
 lead: "Generative Artificial Intelligence (GenAI) is rapidly advancing, offering novel ways to exploit multi-disciplinary data and generate new knowledge for science. In Earth System Science (ESS), GenAI is emerging as a transformative technology, enabling a paradigm shift in understanding, predicting, and managing complex socio-environmental systems by cross-using diverse yet fragmented data sources (satellite and in-situ observations, models, experiments, texts)."
 ---
 
