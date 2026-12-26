@@ -17,13 +17,11 @@ const current = Astro.url.pathname;
   <nav id="menu" aria-label="Main">
     <ul>
       {
-        navigation.map(({ label, href, external }) => (
+        navigation.map(({ label, href }) => (
           <li>
             <a
               href={href}
               aria-current={current === href ? 'page' : undefined}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener' : undefined}
             >
               {label}
             </a>

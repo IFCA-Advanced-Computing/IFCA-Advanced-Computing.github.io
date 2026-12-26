@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
+
+const years = [...new Set(publications.map(({ year }) => year))];
+const types = [...new Set(publications.map(({ type }) => type))];
+---
+
+<Base title="Publications">
+  <div class="wrap content">
+    <h1 data-reveal>Publications</h1>
+
+    <form class="filters" role="search" hidden>
+      <label>
+        Search
+        <input type="search" name="text" placeholder="Title, author, venue…" autocomplete="off" />
+      </label>
+      <label>
+        Type
+        <select name="type">
+          <option value="">All</option>
+          {types.map((type) => <option>{type}</option>)}
+        </select>
+      </label>
+      <p role="status">{publications.length} publications</p>
+    </form>
+
+    {
+      years.map((year) => (
+        <section class="columns">
+          <h2 class="green">{year}</h2>
+          <ul>
+            {publications
+              .filter((publication) => publication.year === year)
+              .map(({ type, title, authors, others, venue, links, bibtex }) => (
+                <li data-type={type}>
+                  <h3>{title}</h3>
+                  <p>
+                    {authors.map(({ name, member }, index) => (
+                      <Fragment>
+                        {index > 0 && ', '}
+                        {member ? <strong>{name}</strong> : name}
+                      </Fragment>
+                    ))}
+                    {others === true ? ' et al.' : others > 0 && ` and ${others} more`}
+                  </p>
+                  <p class="venue">
+                    {type}
+                    {venue && ` · ${venue}`}
+                  </p>
+                  <p class="links">
+                    {links.map(({ label, href }) => (
+                      <a href={href} aria-label={`${label}: ${title}`}>
+                        {label}
+                      </a>
+                    ))}
+                    <button type="button" data-bibtex={bibtex} hidden>
+                      Copy BibTeX
+                    </button>
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p class="download"><a href="/publications.bib" download>Download all as BibTeX</a></p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const status = form.querySelector('[role="status"]')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('li[data-type]')];
+  const sections = document.querySelectorAll<HTMLElement>('section.columns');
+
+  /** Ignores case and accents. */
+  const simplify = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const texts = new Map(items.map((item) => [item, simplify(item.innerText)]));
+
+  function filter() {
+    const data = new FormData(form);
+    const terms = simplify(String(data.get('text'))).split(/\s+/);
+    const type = data.get('type');
+    let count = 0;
+    for (const item of items) {
+      const year = item.closest('section')!.querySelector('h2')!.textContent!;
+      const text = `${texts.get(item)} ${year}`;
+      item.hidden = Boolean(type && item.dataset.type !== type) || !terms.every((term) => text.includes(term));
+      if (!item.hidden) count++;
+    }
+    for (const section of sections) section.hidden = !section.querySelector('li:not([hidden])');
+    status.textContent = `${count} ${count === 1 ? 'publication' : 'publications'}`;
+  }
+
+  form.hidden = false;
+  form.addEventListener('input', filter);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  // Browsers restore the fields when going back to the page.
+  window.addEventListener('pageshow', filter);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-bibtex]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      let message = 'Copied';
+      try {
+        await navigator.clipboard.writeText(button.dataset.bibtex!);
+      } catch {
+        message = 'Could not copy';
+      }
+      button.textContent = message;
+      setTimeout(() => (button.textContent = 'Copy BibTeX'), 2000);
+    });
+  }
+</script>
+
+<style>
+  h1 {
+    padding-block: 70px 50px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px var(--gap);
+    margin-bottom: 60px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+  }
+
+  label:first-child {
+    flex: 0 1 420px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    background: #001972;
+    color: var(--white);
+    font: inherit;
+  }
+
+  ::placeholder {
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  .filters p {
+    line-height: 46px;
+  }
+
+  section {
+    padding-block: 40px;
+    border-top: 1px solid var(--green);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 40px;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: var(--text-m);
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  li p + p {
+    margin-top: 6px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .download {
+    padding-block: 40px 150px;
+    border-top: 1px solid var(--green);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      padding-top: 274px;
+    }
+  }
+
+  @media (min-width: 782px) {
+    section > h2 {
+      flex: 0 0 20%;
+    }
+  }
+</style>

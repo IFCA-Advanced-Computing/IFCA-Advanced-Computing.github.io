@@ -3,9 +3,5 @@ export const navigation = [
   { label: 'Services', href: '/services/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Team', href: '/team/' },
-  {
-    label: 'Publications',
-    href: 'https://confluence.ifca.es/display/IC/Publications',
-    external: true,
-  },
+  { label: 'Publications', href: '/publications/' },
 ];
