@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Lottie from '../components/Lottie.astro';
+import Scene from '../components/Scene.astro';
 
 const areas = [
   { label: 'Artificial Intelligence', animation: 'artificial-intelligence' },
@@ -30,7 +30,7 @@ const areas = [
         areas.map(({ label, animation }, index) => (
           <div class="area" data-reveal style={`--reveal-delay: ${(index % 3) * 0.1}s`}>
             <div class="frame">
-              <Lottie name={animation} />
+              <Scene name={animation} />
             </div>
             <h3>{label}</h3>
           </div>
