@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+import DataProtection from '../components/DataProtection.astro';
+
+interface Props {
+  title: string;
+  /** Requirement shown between the notes common to both forms. */
+  requirement: string;
+}
+
+const { title, requirement } = Astro.props;
+---
+
+<Base title={title}>
+  <div class="wrap">
+    <h1 class="visually-hidden">{title}</h1>
+    <div class="notes stack">
+      <p>All the fields with an asterisk (*) are mandatory.</p>
+      <p>{requirement}</p>
+      <p>
+        Once the form has been sent, you will receive a confirmation email at the specified email
+        address. You must follow its instructions.
+      </p>
+    </div>
+    <slot />
+  </div>
+  <DataProtection />
+</Base>
+
+<style>
+  .notes {
+    max-width: 950px;
+    padding-block: 70px;
+    font-size: var(--text-m);
+    font-weight: 300;
+  }
+
+  @media (min-width: 768px) {
+    .notes {
+      padding-block: 154px;
+    }
+  }
+</style>

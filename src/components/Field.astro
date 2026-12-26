@@ -1,0 +1,39 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  options?: string[];
+  required?: boolean;
+  hint?: string;
+  /** Name of the field that this one has to repeat. */
+  confirms?: string;
+}
+
+const { name, label, type = 'text', options = [], required = false, hint, confirms } = Astro.props;
+const attributes = {
+  id: name,
+  name,
+  required,
+  'aria-describedby': hint || Astro.slots.has('default') ? `${name}-hint` : undefined,
+};
+---
+
+<div class="field">
+  <label for={name}>{label}{required && ' *'}</label>
+  {
+    type === 'textarea' ? (
+      <textarea {...attributes} rows="10" maxlength="2000" />
+    ) : type === 'select' ? (
+      <select {...attributes}>
+        <option value="">—Please choose an option—</option>
+        {options.map((option) => (
+          <option>{option}</option>
+        ))}
+      </select>
+    ) : (
+      <input {...attributes} type={type} maxlength="400" data-confirms={confirms} />
+    )
+  }
+  {(hint || Astro.slots.has('default')) && <small id={`${name}-hint`}>{hint}<slot /></small>}
+</div>

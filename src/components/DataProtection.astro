@@ -1,0 +1,104 @@
+---
+const facts = [
+  [
+    'Personal data Data Processing Responsible',
+    'Advanced Computing and e-Science Group, Instituto de Física de Cantabria. Consejo Superior de Investigaciones Científicas.',
+  ],
+  [
+    'Purpose of the data processing',
+    'We use your personal data to the sole purpose of managing the users of the IFCA-CSIC Advanced Computing and e-Science services.',
+  ],
+  ['Legitimacy', 'Express acknowledge by the interested party.'],
+  ['Destination', 'No third-party cessions or international transfers will be processed.'],
+  [
+    'Rights',
+    'You have the right to access, rectify and delete your data, additional rights are provided in the additional information, which can be consulted in our Privacy Policy.',
+  ],
+];
+---
+
+<section class="wrap">
+  <h2>Basic information about Data Protection</h2>
+  <p class="lead">
+    According to the EU Regulation 2016/679 of the European Parliament and Council of 27th April 2016
+    (GDPR), we inform you about the following:
+  </p>
+  <dl>
+    {
+      facts.map(([term, description]) => (
+        <div class="columns">
+          <dt>{term}</dt>
+          <dd>{description}</dd>
+        </div>
+      ))
+    }
+    <div class="columns">
+      <dt>Rights</dt>
+      <dd>Check our <a href="/privacy-policy/">Privacy Policy</a>.</dd>
+    </div>
+  </dl>
+
+  <h2>Consent for the processing of your personal data</h2>
+  <p class="lead">
+    The interested party declares to be above 16 years old and allows the data processing of their
+    personal data, according to the information provided and the conditions described in the Data
+    Protection Policy.
+  </p>
+  <p class="lead">
+    Also, the interested party declares that the data provided are exact and will communicate any
+    modification of them to the Advanced Computing and e-Science Group, Instituto de Física de
+    Cantabria (IFCA-CSIC-UC), Avda. los Castros s/n, 39005 – Santander (Spain).
+  </p>
+</section>
+
+<style>
+  section {
+    padding-block: 90px 100px;
+    border-top: 2px solid var(--green);
+  }
+
+  h2 {
+    margin-bottom: 60px;
+    font-size: var(--text-l);
+  }
+
+  .lead {
+    max-width: 1400px;
+    font-size: var(--text-m);
+    font-weight: 300;
+  }
+
+  .lead + .lead {
+    margin-top: 24px;
+  }
+
+  dl {
+    margin: 40px 0 120px;
+    padding: 2.25rem 1.5rem;
+    border: 1px solid var(--green);
+  }
+
+  dl > div {
+    gap: 5px 24px;
+  }
+
+  dl > div + div {
+    margin-top: 24px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (min-width: 782px) {
+    section {
+      padding-block: 180px;
+    }
+    dl {
+      margin-bottom: 180px;
+    }
+    dt {
+      flex: 0 1 29%;
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import Request from '../layouts/Request.astro';
+import RequestForm from '../components/RequestForm.astro';
+import Field from '../components/Field.astro';
+
+const institutional = 'Only institutional email';
+const policies = {
+  usage: 'https://confluence.ifca.es/display/IC/Acceptable+Use+Policy',
+  terms: 'https://confluence.ifca.es/display/IC/Terms+of+Use',
+  privacy: 'https://confluence.ifca.es/display/IC/Privacy+Policy',
+};
+---
+
+<Request
+  title="New User Request"
+  requirement="You have to register yourself, as you must accept the terms and conditions."
+>
+  <RequestForm
+    name="new-user"
+    title="New user request form"
+    submitLabel="Request a New user"
+    policies={policies}
+  >
+    <div class="group">
+      <Field
+        name="institution"
+        label="Institution"
+        type="select"
+        options={[
+          'CSIC',
+          'Universidad Cantabria',
+          'Universidad / University',
+          'Empresa / Company',
+          'Otros / Other',
+        ]}
+        required
+      />
+      <Field name="center" label="Center" required />
+      <Field name="group" label="Group/Department" required />
+    </div>
+
+    <fieldset class="group">
+      <legend>Group/Department responsible</legend>
+      <div class="row">
+        <Field name="group_responsible_first" label="First" required />
+        <Field name="group_responsible_last" label="Last" required />
+      </div>
+      <div class="row">
+        <Field name="group_responsible_mail" label="Email" type="email" hint={institutional} required />
+        <Field
+          name="group_responsible_confirm_mail"
+          label="Confirm Email"
+          type="email"
+          hint={institutional}
+          confirms="group_responsible_mail"
+          required
+        />
+      </div>
+      <Field
+        name="project"
+        label="Project"
+        hint="Project in which you are involved, if you do not have it indicate"
+        required
+      />
+    </fieldset>
+
+    <div class="group">
+      <div class="row">
+        <Field name="user_name" label="Name" required />
+        <Field name="user_last_name" label="Last name" required />
+      </div>
+      <div class="row">
+        <Field name="user_mail" label="Email" type="email" hint={institutional} required />
+        <Field
+          name="user_mail_confirm"
+          label="Confirm email"
+          type="email"
+          hint={institutional}
+          confirms="user_mail"
+          required
+        />
+      </div>
+      <div class="row">
+        <Field name="user_position" label="Position" hint="Position or position you hold" required />
+        <Field name="user_phone" label="Phone number" type="tel" required />
+      </div>
+    </div>
+
+    <div class="group two-thirds">
+      <Field name="user_address" label="Address" type="textarea" required />
+    </div>
+
+    <div class="group">
+      <Field
+        name="user_reason"
+        label="Reason for registration"
+        type="textarea"
+        hint="Explain your reasons for creating this new user, research project, resources or services you want to use, partner center, ..."
+        required
+      />
+    </div>
+  </RequestForm>
+</Request>

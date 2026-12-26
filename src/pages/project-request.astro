@@ -1,0 +1,142 @@
+---
+import Request from '../layouts/Request.astro';
+import RequestForm from '../components/RequestForm.astro';
+import Field from '../components/Field.astro';
+
+const policies = {
+  usage: '/usage-policy/',
+  terms: '/terms-of-use/',
+  privacy: '/privacy-policy/',
+};
+---
+
+<Request
+  title="Project Request"
+  requirement="In order to request a project, you must be a registered user."
+>
+  <RequestForm
+    name="project"
+    title="Project request form"
+    submitLabel="Request a Project"
+    policies={policies}
+  >
+    <div class="group row">
+      <div>
+        <Field name="project-name" label="Project Name" required />
+        <div class="row">
+          <Field name="manager-name" label="Name of the project manager" required />
+          <Field name="manager-last-name" label="Last name" required />
+        </div>
+        <div class="row">
+          <Field name="manager-mail" label="Email of the project manager" type="email" required />
+          <Field
+            name="manager-mail-confirm"
+            label="Confirm email"
+            type="email"
+            confirms="manager-mail"
+            required
+          />
+        </div>
+      </div>
+      <Field name="project-description" label="Project Description" type="textarea" required />
+    </div>
+
+    <fieldset class="group">
+      <legend>Type of computing *</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="computing-type" value="Cloud" checked /> Cloud
+        </label>
+        <label class="choice">
+          <input type="radio" name="computing-type" value="HPC Altamira" /> HPC Altamira
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="group row">
+      <Field
+        name="number-machines"
+        label="Number of machines required"
+        hint="Approximate number of machines to be used in the project"
+        required
+      />
+      <Field
+        name="storage"
+        label="Storage (internal and external)"
+        hint="Approximate storage of machines to be used in the project in GB"
+        required
+      />
+      <Field
+        name="cores-required"
+        label="Cores required"
+        hint="Approximate number of cores of machines to be used in the project"
+        required
+      />
+    </div>
+
+    <div class="group">
+      <Field
+        name="other-requirements"
+        label="Other requirements"
+        type="textarea"
+        hint="An estimation of the resources needed to make the calculations in terms of amount of hours of CPU, number of servers and storage."
+        required
+      />
+    </div>
+
+    <div class="group third">
+      <Field name="project-duration" label="Estimated project duration" hint="Approximate time" required />
+    </div>
+
+    <div class="group row">
+      <Field name="user-involved" label="Main registered user involved in the project" required>
+        To register, visit the <a href="/new-user-request/">new user request form</a>
+      </Field>
+      <Field name="main-email" label="Main Email" type="email" required />
+      <Field
+        name="main-email-confirm"
+        label="Main Email Confirm"
+        type="email"
+        confirms="main-email"
+        required
+      />
+    </div>
+
+    <fieldset class="group">
+      <legend>Other registered user involved in the project</legend>
+      {
+        [1, 2, 3, 4].map((n) => (
+          <div class="row">
+            <Field name={`user_name_${n}`} label={`Name user ${n}`} />
+            <Field name={`user_mail_${n}`} label={`Email user ${n}`} type="email" />
+            <Field
+              name={`user_mail_c_${n}`}
+              label={`Confirm Email user ${n}`}
+              type="email"
+              confirms={`user_mail_${n}`}
+            />
+          </div>
+        ))
+      }
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>
+        Does the project require some type of ISMS<br />
+        (Information Security Management System) treatment? *
+      </legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="isms" value="Yes" checked /> Yes</label>
+        <label class="choice"><input type="radio" name="isms" value="No" /> No</label>
+      </div>
+    </fieldset>
+
+    <div class="group two-thirds">
+      <Field
+        name="isms-requirements"
+        label="If yes, please specify what needs it would require"
+        type="textarea"
+      />
+    </div>
+  </RequestForm>
+</Request>

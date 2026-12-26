@@ -1,0 +1,283 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  submitLabel: string;
+  policies: { usage: string; terms: string; privacy: string };
+}
+
+const { name, title, submitLabel, policies } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+const services = 'of the IFCA Advanced Computing and e-Science services';
+---
+
+<section class="request">
+  <h2 class="green center">{title}</h2>
+
+  {
+    !endpoint && (
+      <p class="notice" role="note">
+        Online requests are not available at the moment. Please contact us directly.
+      </p>
+    )
+  }
+
+  <form method="post" action={endpoint} data-request-form>
+    <input type="hidden" name="form" value={name} />
+    <p class="trap" aria-hidden="true">
+      <label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <slot />
+
+    <div class="group">
+      <label class="choice">
+        <input type="checkbox" name="acceptance-usage-policy" value="yes" required />
+        <span>I accept the <a href={policies.usage} target="_blank" rel="noopener">Usage Policy</a> {services}</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="acceptance-terms-of-use" value="yes" required />
+        <span>I accept the <a href={policies.terms} target="_blank" rel="noopener">Terms of Use</a> {services}</span>
+      </label>
+      <label class="choice">
+        <input type="checkbox" name="acceptance-privacy-policy" value="yes" required />
+        <span>I agree with the <a href={policies.privacy} target="_blank" rel="noopener">Privacy Policy</a> {services}</span>
+      </label>
+    </div>
+
+    <button type="submit" disabled={!endpoint}>{submitLabel}</button>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+
+<style is:global>
+  .request {
+    padding-bottom: 160px;
+  }
+
+  .request form {
+    margin-top: 24px;
+  }
+
+  .request .notice,
+  .request .status:not(:empty) {
+    margin-block: 24px;
+    padding: 15px 20px;
+    border: 2px solid var(--green);
+    font-weight: 400;
+  }
+
+  .request .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .request .group {
+    margin-bottom: 40px;
+  }
+
+  .request .row {
+    display: grid;
+    gap: 20px 30px;
+  }
+
+  .request .row + .row,
+  .request .row + .field,
+  .request .field + .row,
+  .request .field + .field {
+    margin-top: 20px;
+  }
+
+  .request .row > .field + .field {
+    margin-top: 0;
+  }
+
+  .request fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .request legend {
+    margin-bottom: 15px;
+    padding: 0;
+  }
+
+  .request label,
+  .request legend {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .request small {
+    display: block;
+    color: var(--green);
+    font-size: 14px;
+  }
+
+  .request input:not([type='checkbox'], [type='radio']),
+  .request select,
+  .request textarea {
+    display: block;
+    width: 100%;
+    margin-block: 10px 5px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 0;
+    background: var(--white);
+    color: var(--blue);
+    font: 400 var(--text-s) var(--font);
+  }
+
+  .request textarea {
+    min-height: 287px;
+  }
+
+  .request form.submitted :is(input, select, textarea):invalid {
+    background-color: var(--green);
+  }
+
+  .request .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 25px;
+  }
+
+  .request .choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .request .choice + .choice {
+    margin-top: 27px;
+  }
+
+  .request .choices .choice {
+    margin-top: 0;
+  }
+
+  .request [type='checkbox'],
+  .request [type='radio'] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    appearance: none;
+    background: var(--white);
+    cursor: pointer;
+  }
+
+  .request [type='radio'] {
+    border-radius: 50%;
+  }
+
+  .request [type='checkbox']:checked::before {
+    color: var(--blue);
+    content: '✕';
+    font-size: 30px;
+    font-weight: 700;
+  }
+
+  .request [type='radio']:checked::before {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    content: '';
+  }
+
+  .request button {
+    padding: 15px 40px;
+    border: 0;
+    border-radius: 50px;
+    background: var(--green);
+    color: var(--blue);
+    font-family: var(--font);
+    font-size: var(--text-m);
+    cursor: pointer;
+  }
+
+  .request button:hover {
+    background: var(--blue);
+    color: var(--green);
+  }
+
+  .request button:disabled {
+    background: #c7c7c7;
+    color: #333;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 792px) {
+    .request .group {
+      margin-bottom: 80px;
+    }
+
+    .request label,
+    .request legend {
+      font-size: 20px;
+    }
+
+    .request small {
+      font-size: 18px;
+    }
+
+    .request .row {
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+    }
+
+    .request .two-thirds {
+      width: 66%;
+    }
+
+    .request .third {
+      width: 33%;
+    }
+  }
+</style>
+
+<script>
+  const checkConfirmations = (form: HTMLFormElement) => {
+    for (const input of form.querySelectorAll<HTMLInputElement>('[data-confirms]')) {
+      const original = form.elements.namedItem(input.dataset.confirms!) as HTMLInputElement;
+      input.setCustomValidity(input.value === original.value ? '' : 'The two addresses do not match.');
+    }
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-request-form]')) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+    form.addEventListener('input', () => checkConfirmations(form));
+    button.addEventListener('click', () => {
+      checkConfirmations(form);
+      form.classList.add('submitted');
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        form.reset();
+        form.classList.remove('submitted');
+        status.textContent =
+          'Your request has been sent. You will receive a confirmation email; please follow its instructions.';
+      } catch {
+        status.textContent = 'Your request could not be sent. Please try again later.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
