@@ -7,6 +7,12 @@
     "photo": "../assets/team/fernando-aguilar.png"
   },
   {
+    "id": "alvaro-barredo",
+    "name": "Alvaro Barredo",
+    "surname": "Barredo",
+    "role": "Technician"
+  },
+  {
     "id": "iban-cabrillo",
     "name": "Ibán Cabrillo",
     "surname": "Cabrillo",
@@ -28,6 +34,12 @@
     "photo": "../assets/team/saul-fernandez.jpg"
   },
   {
+    "id": "carlos-diez",
+    "name": "Carlos Diez",
+    "surname": "Diez",
+    "role": "Researcher"
+  },
+  {
     "id": "daniel-garcia",
     "name": "Daniel García",
     "surname": "García",
@@ -40,6 +52,12 @@
     "surname": "Heredia",
     "role": "Engineer/Predoctoral researcher",
     "photo": "../assets/team/andres-heredia.jpg"
+  },
+  {
+    "id": "hector-perez",
+    "name": "Hector Perez",
+    "surname": "Perez",
+    "role": "Technician"
   },
   {
     "id": "ignacio-heredia",
